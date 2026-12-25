@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>read.me</title>
+    <meta name="description" content="Write a README and see it exactly as GitHub will show it." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script src="./theme.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body data-view="split">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="read.me">
+        <svg viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><path d="M1 3h8M1 9h6M1 15h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><rect x="13" y="1" width="8" height="16" rx="2" fill="var(--accent)" /></svg>
+        <span>read.me</span>
+      </a>
+      <div class="file">
+        <a id="repo-link" class="repo-link" target="_blank" rel="noopener noreferrer" hidden></a>
+        <input id="file-name" class="file-name" aria-label="File name" spellcheck="false" autocomplete="off" value="README.md" />
+        <span id="dirty" class="dirty" title="Edited since you opened or saved it" hidden></span>
+      </div>
+      <div class="segmented view-switch" role="group" aria-label="Layout">
+        <button type="button" data-set-view="write" title="Editor only"><i data-icon="pencil"></i><span>Write</span></button>
+        <button type="button" data-set-view="split" title="Editor and preview"><i data-icon="columns"></i><span>Split</span></button>
+        <button type="button" data-set-view="preview" title="Preview only"><i data-icon="eye"></i><span>Preview</span></button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn quiet" id="open" title="Open a Markdown file (Ctrl+O)"><i data-icon="upload"></i><span>Open</span></button>
+        <button type="button" class="btn quiet" id="import" title="Import a README from GitHub"><i data-icon="repo"></i><span>Import</span></button>
+        <button type="button" class="btn quiet" id="download" title="Download the .md file (Ctrl+S)"><i data-icon="download"></i><span>Download</span></button>
+        <button type="button" class="btn icon" id="theme" aria-label="Switch theme" title="Switch theme"><i data-icon="sun"></i><i data-icon="moon"></i></button>
+        <button type="button" class="btn primary" id="commit" title="Commit to GitHub"><i data-icon="git-commit"></i><span id="commit-label">Commit</span></button>
+        <button type="button" class="avatar" id="account" aria-haspopup="menu" hidden><img id="avatar" alt="" width="28" height="28" /></button>
+        <div class="menu" id="account-menu" role="menu" hidden>
+          <p id="account-name"></p>
+          <button type="button" role="menuitem" id="sign-out"><i data-icon="sign-out"></i>Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <section class="pane editor-pane" aria-label="Markdown editor">
+        <div class="pane-bar" role="toolbar" aria-label="Formatting">
+          <button type="button" class="tool" data-format="heading" title="Heading"><i data-icon="heading"></i></button>
+          <button type="button" class="tool" data-format="bold" title="Bold (Ctrl+B)"><i data-icon="bold"></i></button>
+          <button type="button" class="tool" data-format="italic" title="Italic (Ctrl+I)"><i data-icon="italic"></i></button>
+          <span class="gap"></span>
+          <button type="button" class="tool" data-format="code" title="Code (Ctrl+E)"><i data-icon="code"></i></button>
+          <button type="button" class="tool" data-format="link" title="Link (Ctrl+K)"><i data-icon="link"></i></button>
+          <button type="button" class="tool" data-format="image" title="Image"><i data-icon="image"></i></button>
+          <span class="gap"></span>
+          <button type="button" class="tool" data-format="list" title="List"><i data-icon="list-unordered"></i></button>
+          <button type="button" class="tool" data-format="task" title="Task list"><i data-icon="tasklist"></i></button>
+          <button type="button" class="tool" data-format="quote" title="Quote"><i data-icon="quote"></i></button>
+          <button type="button" class="tool" data-format="alert" title="Alert"><i data-icon="info"></i></button>
+          <button type="button" class="tool" data-format="table" title="Table"><i data-icon="table"></i></button>
+        </div>
+        <div id="editor" class="editor"></div>
+      </section>
+
+      <div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="Resize panes" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50" tabindex="0"></div>
+
+      <section class="pane preview-pane" aria-label="Preview">
+        <div class="pane-bar">
+          <div class="segmented small" role="group" aria-label="Preview width">
+            <button type="button" data-set-width="fit" title="Fill the pane"><i data-icon="arrow-both"></i><span>Fit</span></button>
+            <button type="button" data-set-width="desktop" title="GitHub repository page on desktop"><i data-icon="device-desktop"></i><span>Desktop</span></button>
+            <button type="button" data-set-width="mobile" title="GitHub on a phone, 390 px wide"><i data-icon="device-mobile"></i><span>Mobile</span></button>
+          </div>
+          <span id="scale" class="scale" hidden></span>
+          <button type="button" class="btn quiet small push" id="verify" aria-pressed="false" title="Sends this document to GitHub's Markdown API and shows what GitHub returns"><i data-icon="verified"></i><span id="verify-label">Check with GitHub</span></button>
+        </div>
+        <div class="preview-scroll" id="preview-scroll" tabindex="-1">
+          <div class="marker" id="marker" aria-hidden="true"></div>
+          <div class="readme-box" id="readme-box" data-width="fit">
+            <div class="readme-tab"><span><i data-icon="book"></i>README</span></div>
+            <article class="markdown-body" id="preview"></article>
+          </div>
+          <div class="empty" id="empty" hidden>
+            <h1>Your README, as GitHub will show it</h1>
+            <p>Start typing, paste Markdown, or drop a file anywhere on this page.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn primary" id="empty-import"><i data-icon="repo"></i>Import from GitHub</button>
+              <button type="button" class="btn" id="empty-open"><i data-icon="upload"></i>Open a file</button>
+              <button type="button" class="btn" id="empty-example"><i data-icon="file"></i>Try an example</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="status">
+      <span id="position">Ln 1, Col 1</span>
+      <span id="counts" class="wide"></span>
+      <button type="button" id="notice" class="notice" hidden></button>
+      <span class="push"></span>
+      <span id="render-time" class="wide"></span>
+      <button type="button" id="sync" aria-pressed="true" title="Scroll both panes together"><i data-icon="sync"></i>Sync scroll</button>
+    </footer>
+
+    <input type="file" id="file-input" accept=".md,.markdown,.mdown,.mkd,.mkdn,.txt,text/markdown,text/plain" hidden />
+    <div class="drop" id="drop" hidden><p><i data-icon="download"></i>Drop to open</p></div>
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+    <dialog id="import-dialog" aria-labelledby="import-title">
+      <form method="dialog" id="import-form" novalidate>
+        <header><h2 id="import-title">Import from GitHub</h2><button type="button" class="btn icon" data-close aria-label="Close"><i data-icon="x"></i></button></header>
+        <label for="import-url">Repository or file URL</label>
+        <input id="import-url" class="field" placeholder="github.com/owner/repo" autocomplete="off" spellcheck="false" autocapitalize="off" list="repo-list" />
+        <datalist id="repo-list"></datalist>
+        <p class="hint" id="import-hint">Branches, folders and single files work too: github.com/owner/repo/blob/main/docs/guide.md</p>
+        <p class="form-error" id="import-error" role="alert" hidden></p>
+        <footer>
+          <button type="button" class="btn" id="link-only" title="Keep your text. Use the repository to resolve relative images and links.">Link without importing</button>
+          <button type="submit" class="btn primary" id="import-submit">Import README</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="commit-dialog" aria-labelledby="commit-title">
+      <form method="dialog" id="commit-form" novalidate>
+        <header><h2 id="commit-title">Commit changes</h2><button type="button" class="btn icon" data-close aria-label="Close"><i data-icon="x"></i></button></header>
+        <p class="target" id="commit-target"></p>
+        <label for="commit-message">Commit message</label>
+        <input id="commit-message" class="field" maxlength="200" autocomplete="off" />
+        <label for="commit-description">Description <span>optional</span></label>
+        <textarea id="commit-description" class="field" rows="3"></textarea>
+        <fieldset>
+          <legend class="sr-only">Where to commit</legend>
+          <label class="choice"><input type="radio" name="mode" value="direct" checked /><i data-icon="git-commit"></i><span>Commit directly to <b id="commit-ref"></b></span></label>
+          <label class="choice"><input type="radio" name="mode" value="branch" /><i data-icon="git-pull-request"></i><span>Create a branch and open a pull request</span></label>
+          <input id="commit-branch" class="field" aria-label="New branch name" autocomplete="off" spellcheck="false" hidden />
+        </fieldset>
+        <p class="form-error" id="commit-error" role="alert" hidden></p>
+        <footer>
+          <button type="button" class="btn" id="commit-overwrite" hidden>Overwrite GitHub's version</button>
+          <button type="submit" class="btn primary" id="commit-submit">Commit changes</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="setup-dialog" aria-labelledby="setup-title">
+      <header><h2 id="setup-title">GitHub sign-in is off</h2><button type="button" class="btn icon" data-close aria-label="Close"><i data-icon="x"></i></button></header>
+      <p>Committing needs a GitHub OAuth app. It takes about two minutes:</p>
+      <ol>
+        <li>On GitHub, open Settings, Developer settings, OAuth Apps, then New OAuth App.</li>
+        <li>Set the callback URL to <code id="setup-callback"></code></li>
+        <li>Copy <code>.env.example</code> to <code>.env</code> and paste in the client ID and secret.</li>
+        <li>Restart with <code>npm start</code>.</li>
+      </ol>
+      <p class="hint">Importing public READMEs, editing and downloading all work without it.</p>
+      <footer><button type="button" class="btn primary" data-close>Got it</button></footer>
+    </dialog>
+  </body>
+</html>
